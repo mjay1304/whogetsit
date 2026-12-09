@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#dcdbd3" />
+    <meta
+      name="description"
+      content="Sketch Intune groups, exclusions and filters, and see which devices get a policy or app, and why. Free and open source. No sign-in, no tenant access."
+    />
+    <!-- What a link shows when it is pasted into LinkedIn, Teams or a forum. The part of a link after
+         the # never reaches the server, so every scenario link shows this same preview. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WhoGetsIt" />
+    <meta property="og:title" content="WhoGetsIt: which devices get an Intune app or policy, and why" />
+    <meta
+      property="og:description"
+      content="Sketch users, devices, groups, exclusions and filters. Each step links to Microsoft Learn. Free and open source, no sign-in, no tenant access."
+    />
+    <meta property="og:url" content="https://whogetsit.app/" />
+    <meta property="og:image" content="https://whogetsit.app/link-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta
+      property="og:image:alt"
+      content="WhoGetsIt showing that a personal iPad still gets an app assigned to All users, although the device group Personal devices is excluded."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>WhoGetsIt, an Intune assignment playground</title>
+    <!-- Dark before the first paint. Not inline, so the Content-Security-Policy can forbid inline scripts. -->
+    <script src="appearance.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

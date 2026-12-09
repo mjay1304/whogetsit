@@ -1,0 +1,11 @@
+# Response headers for every page and file, read by Cloudflare when the site is served.
+# Content-Security-Policy: the page may load only its own files, and may not open a connection to
+# anywhere (connect-src 'none'), run inline scripts, or be framed by another site. This is how the
+# About page can say that nothing typed into the playground leaves the browser.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), payment=()

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#dcdbd3" />
+    <meta
+      name="description"
+      content="Who built WhoGetsIt, how it works out an Intune assignment, what it does with your data, what it does not model, and its license. Free and open source."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WhoGetsIt" />
+    <meta property="og:title" content="About WhoGetsIt, the Intune assignment playground" />
+    <meta
+      property="og:description"
+      content="Who built it, how it works, what it does with your data, its limitations and its license. Free, open source, no sign-in, no tenant access."
+    />
+    <meta property="og:url" content="https://whogetsit.app/about" />
+    <meta property="og:image" content="https://whogetsit.app/link-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>About WhoGetsIt</title>
+    <!-- Dark before the first paint. Not inline, so the Content-Security-Policy can forbid inline scripts. -->
+    <script src="appearance.js"></script>
+  </head>
+  <body>
+    <div class="app about">
+      <header class="top">
+        <a class="wordmark" href="./">
+          <span class="wordmark-screen" aria-hidden="true"></span>
+          WhoGetsIt
+        </a>
+        <nav class="top-actions" aria-label="Site">
+          <a class="text-btn" href="./">Open the playground</a>
+        </nav>
+      </header>
+
+      <main>
+        <h1 class="headline about-headline">About WhoGetsIt</h1>
+        <p class="about-lede">
+          WhoGetsIt is a free playground for Intune assignments. You sketch users, devices, groups, exclusions and
+          filters, and it shows which devices get an app or policy, and why, with the Microsoft Learn page behind each
+          step.
+        </p>
+
+        <section class="about-part" aria-labelledby="for">
+          <h2 id="for">What it is for</h2>
+          <div class="about-text">
+            <p>
+              Intune's assignment rules are documented, but they are spread over several Learn pages, and some of them
+              surprise experienced admins. The best known: you assign an app to All users and exclude a device group
+              called Personal devices. The personal iPad still gets the app, because Intune does not apply a device
+              group exclusion to a user group assignment.
+            </p>
+            <p class="about-links">
+              <a href="./#example=mixed-exclusion">Open this example</a>
+              <a href="./#example=filter-fix">See the supported fix</a>
+            </p>
+            <p>
+              Use it to check an assignment before you build it in a tenant, to explain one to a colleague, or to
+              answer a forum question with a link instead of a paragraph.
+            </p>
+          </div>
+        </section>
+
+        <section class="about-part" aria-labelledby="who">
+          <h2 id="who">Who made it</h2>
+          <div class="about-text">
+            <p>
+              <a href="https://www.linkedin.com/in/maolo/" rel="noreferrer">Maksymilian Olowski</a>, an Intune consultant.
+              WhoGetsIt is a personal community project. It is not affiliated with or endorsed by Microsoft.
+            </p>
+            <dl class="about-facts">
+              <div>
+                <dt>Version</dt>
+                <dd>%APP_VERSION%</dd>
+              </div>
+              <div>
+                <dt>Rules read from Microsoft Learn</dt>
+                <dd>30 November 2026</dd>
+              </div>
+              <div>
+                <dt>Source code</dt>
+                <dd><a href="https://github.com/mjay1304/whogetsit" rel="noreferrer">github.com/mjay1304/whogetsit</a></dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="about-part" aria-labelledby="data">
+          <h2 id="data">Your data</h2>
+          <div class="about-text">
+            <p>
+              Nothing you type leaves your browser. A scenario is kept in the link itself, in the part after the
+              <code>#</code>, and browsers never send that part to a server.
+            </p>
+
+            <figure class="link-split">
+              <div class="link-split-part is-sent">
+                <span class="link-split-text">https://whogetsit.app/</span>
+                <span class="link-split-note">Sent to the host, to load the page.</span>
+              </div>
+              <div class="link-split-part is-kept">
+                <span class="link-split-text">#c=0QFvBgICAXg</span>
+                <span class="link-split-note">Stays in your browser. This part is the whole scenario.</span>
+              </div>
+            </figure>
+
+            <ul class="about-list">
+              <li>No sign-in and no connection to your tenant. It never asks for credentials or permissions and never calls Microsoft Graph.</li>
+              <li>No cookies, no analytics, no ads, no tracking.</li>
+              <li>One thing is kept on your device: light or dark, if you switch it.</li>
+              <li>Nothing is loaded from anyone else. The font comes with the site.</li>
+              <li>
+                The site tells your browser to block any connection the page tries to open
+                (<code>connect-src 'none'</code> in its Content-Security-Policy). So this is enforced by your browser,
+                not only promised here.
+              </li>
+              <li>
+                The host, Cloudflare, sees what any web host sees when a page loads: your IP address, your browser and
+                the address without the part after the <code>#</code>.
+              </li>
+              <li>
+                Anyone you send a link to sees the scenario in it. Use made-up names, not your real users or device
+                names.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="about-part" aria-labelledby="how">
+          <h2 id="how">How it works</h2>
+          <div class="about-text">
+            <p>For each device, it applies Intune's rules in this order:</p>
+            <ol class="about-steps">
+              <li><strong>Platform.</strong> A device on a different platform from the app or policy is not applicable.</li>
+              <li>
+                <strong>Targeting.</strong> A device group reaches its member devices. A user group reaches the devices
+                whose primary user is a member.
+              </li>
+              <li>
+                <strong>Exclusions.</strong> An excluded group cancels an included group of the same type. A user group
+                excluded from a device group assignment, or the other way round, is ignored.
+              </li>
+              <li>
+                <strong>App intent.</strong> Conflicting intents (Required, Available, Uninstall) are settled with
+                Microsoft's conflict table, before any filter is looked at.
+              </li>
+              <li><strong>Filters.</strong> Exclude mode beats no filter, which beats include mode.</li>
+            </ol>
+            <p>
+              Every step is labelled. <strong>Documented</strong> means Microsoft Learn states it, and the step links
+              to the page. <strong>Unverified</strong> means the docs are silent, so the page says what it assumes and
+              asks you to test it in a tenant. Eight rules are Unverified today, each with
+              <a href="https://github.com/mjay1304/whogetsit#open-questions-to-test-in-a-tenant" rel="noreferrer">a tenant test written down</a>.
+            </p>
+          </div>
+        </section>
+
+        <section class="about-part" aria-labelledby="limits">
+          <h2 id="limits">What it does not do</h2>
+          <div class="about-text">
+            <ul class="about-list">
+              <li>
+                “Gets it” means Intune assigns it to the device. Whether an app then installs (requirements,
+                detection, licences, check-in) is not modelled.
+              </li>
+              <li>Group membership is fixed. Nested groups and dynamic membership rules are not modelled.</li>
+              <li>No timing: enrollment order, dynamic group delays and check-in intervals are left out.</li>
+              <li>No conflicts between the settings of two policies.</li>
+              <li>Filters on managed apps (<code>app.*</code>) and a few device properties are not supported.</li>
+              <li>It cannot read a real tenant. It is a simulation: confirm anything that matters in a test tenant.</li>
+              <li>Microsoft updates its documentation. When a rule changes there, the playground has to be updated by hand.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="about-part" aria-labelledby="license">
+          <h2 id="license">License</h2>
+          <div class="about-text">
+            <p>
+              Free, with no account, no paid tier and no ads. The source code is open under the
+              <a href="https://github.com/mjay1304/whogetsit/blob/main/LICENSE" rel="noreferrer">MIT license</a>,
+              so you can read exactly what the page does, run your own copy, or reuse the engine.
+            </p>
+            <p>
+              Found a rule that is wrong, or tested an Unverified one in your tenant?
+              <a href="https://github.com/mjay1304/whogetsit/issues" rel="noreferrer">Open an issue on GitHub</a>.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <p>
+          A community project, not affiliated with Microsoft. Microsoft, Intune and Microsoft Learn are trademarks of
+          Microsoft.
+        </p>
+        <button type="button" class="text-btn text-btn-small" data-appearance hidden>Switch to dark</button>
+      </footer>
+    </div>
+    <script type="module" src="/src/about.ts"></script>
+  </body>
+</html>

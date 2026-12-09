@@ -1,0 +1,261 @@
+/* The About page. It uses the playground's colours, type and buttons (styles.css) and adds only
+   its own layout: one reading column, with each section's heading hanging in the margin on a wide
+   screen, the way "Assign", "to" and "except" hang beside the keys in the sentence.
+
+   Its one picture is a link split at the "#", drawn on the same flat black as the display: the
+   part that goes to the host in grey, the part that stays in the browser in the lit green. */
+
+.about {
+  max-width: 1040px;
+}
+
+.wordmark {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* An action that goes to another page still looks like the other actions. */
+a.text-btn {
+  text-decoration: none;
+}
+
+.about-headline {
+  margin-top: clamp(28px, 6vw, 72px);
+  font-size: clamp(2.75rem, 9vw, 5.25rem);
+}
+
+.about-lede {
+  max-width: 34em;
+  margin-top: 20px;
+  font-size: clamp(1.1875rem, 2.2vw, 1.375rem);
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+/* ── Sections ──────────────────────────────────────────────────────────── */
+
+.about-part {
+  margin-top: clamp(44px, 7vw, 76px);
+  scroll-margin-top: 24px;
+}
+
+.about-part > h2 {
+  font-size: 1.375rem;
+  font-stretch: 80%;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+
+.about-text {
+  display: grid;
+  gap: 16px;
+  max-width: 40rem;
+  margin-top: 12px;
+}
+
+.about-text p {
+  text-wrap: pretty;
+}
+
+@media (min-width: 820px) {
+  .about-part {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 40rem);
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  /* The heading sits on the first line of the text beside it. */
+  .about-part > h2 {
+    padding-top: 0.12em;
+  }
+
+  .about-text {
+    margin-top: 0;
+  }
+
+  .about-headline,
+  .about-lede {
+    margin-left: calc(13rem + 40px);
+  }
+}
+
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-weight: 620;
+}
+
+/* Lists: a short ink bar in place of a bullet, like the shelf line under a device. */
+.about-list {
+  display: grid;
+  gap: 10px;
+}
+
+.about-list > li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.about-list > li::before {
+  content: '';
+  position: absolute;
+  top: 0.72em;
+  left: 0;
+  width: 10px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--text);
+}
+
+/* The order Intune works in. Numbered because it is an order. */
+.about-steps {
+  display: grid;
+  gap: 12px;
+  counter-reset: step;
+}
+
+.about-steps > li {
+  position: relative;
+  padding-left: 40px;
+  counter-increment: step;
+}
+
+.about-steps > li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0.05em;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 0.36em;
+  background: var(--key);
+  box-shadow: 0 2px 0 var(--key-edge);
+  color: var(--key-text);
+  font-size: 0.875rem;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.about-facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+/* A name over its value on a phone, side by side from there up. */
+.about-facts > div {
+  display: grid;
+  gap: 0 12px;
+}
+
+@media (min-width: 560px) {
+  .about-facts > div {
+    grid-template-columns: 15em minmax(0, 1fr);
+  }
+}
+
+.about-facts dt {
+  color: var(--muted);
+}
+
+.about-facts dd {
+  margin: 0;
+  font-weight: 620;
+}
+
+/* ── The link, split at the "#" ────────────────────────────────────────── */
+
+/* The link reads as one line, and the shelf line under it is one line too: grey under what is
+   sent, the lit green from the "#" on. Each part's note sits under its own part. */
+.link-split {
+  --glass: #0c0d0f;
+  --off: color-mix(in srgb, #f1efe7 62%, transparent);
+  display: grid;
+  grid-template-columns: min-content minmax(0, 1fr);
+  margin: 8px 0 6px;
+  padding: 26px 24px 22px;
+  border-radius: 20px;
+  background: var(--glass);
+  color: #f1efe7;
+}
+
+.link-split-part {
+  display: contents;
+}
+
+.link-split-text {
+  grid-row: 1;
+  padding-bottom: 12px;
+  font-family: var(--code);
+  font-size: clamp(1rem, 2vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.link-split-note {
+  grid-row: 2;
+  padding-top: 12px;
+  border-top: 4px solid #45474d;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.is-sent > * {
+  grid-column: 1;
+  color: var(--off);
+}
+
+.is-sent > .link-split-note {
+  padding-right: 20px;
+}
+
+.is-kept > * {
+  grid-column: 2;
+  color: var(--lit);
+}
+
+.is-kept > .link-split-note {
+  border-top-color: var(--lit);
+  font-weight: 620;
+}
+
+/* On a narrow screen the two parts stand one under the other, the break falling at the "#". */
+@media (max-width: 559px) {
+  .link-split {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px 18px 18px;
+  }
+
+  .link-split-text {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .is-sent > *,
+  .is-kept > * {
+    grid-column: 1;
+  }
+
+  .is-sent > .link-split-text {
+    grid-row: 1;
+  }
+
+  .is-sent > .link-split-note {
+    grid-row: 2;
+    margin-bottom: 22px;
+  }
+
+  .is-kept > .link-split-text {
+    grid-row: 3;
+  }
+
+  .is-kept > .link-split-note {
+    grid-row: 4;
+  }
+}

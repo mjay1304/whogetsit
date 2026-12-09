@@ -1,0 +1,15 @@
+// Cloudflare deploy settings. The site is static files only: `npm run build` writes them to
+// dist/, and `npm run deploy` uploads that folder. There is no server code.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "whogetsit",
+  "compatibility_date": "2026-12-07",
+  // The public address. Cloudflare keeps the DNS record and the certificate for it.
+  "routes": [{ "pattern": "whogetsit.app", "custom_domain": true }],
+  // The first address, whogetsit.<account>.workers.dev, keeps working as well.
+  // Set this to false to switch it off.
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist"
+  }
+}
