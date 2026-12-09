@@ -5,7 +5,8 @@
    Its one picture is a link split at the "#", drawn on the same flat black as the display: the
    part that goes to the host in grey, the part that stays in the browser in the lit green. */
 
-.about {
+/* Not ".about": the playground already uses that name for "Change this device" in a device's card. */
+.about-page {
   max-width: 1040px;
 }
 
